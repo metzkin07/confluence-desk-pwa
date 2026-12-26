@@ -3040,7 +3040,11 @@
             const idx = tickers.findIndex(t => t.id === snap.data.id);
             if (idx >= 0) tickers[idx] = JSON.parse(JSON.stringify(snap.data));
             else tickers.push(JSON.parse(JSON.stringify(snap.data)));
-            activeId = snap.data.id; persist(); renderAll(); showToast(`Loaded snapshot for ${snap.symbol}`);
+            activeId = snap.data.id; persist(); renderAll();
+            document.body.setAttribute("data-mtab", "score");
+            document.querySelectorAll(".mtab-btn").forEach(b => b.classList.toggle("active", b.dataset.mtabBtn === "score"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast(`Loaded snapshot for ${snap.symbol}`);
           });
         });
         list.querySelectorAll("[data-del-snap]").forEach(btn => {
